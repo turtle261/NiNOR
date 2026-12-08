@@ -2,7 +2,7 @@
 
 # Figure out the base algorithmic prior for the machine by iterating random programs up to NUM_NODE
 
-NUM_NODE=100
+NUM_NODE=${1:-50}
 
 
 HEX_IDS=$(printf '%04x\n' $(shuf -i 0-65535 -n "$NUM_NODE"))
