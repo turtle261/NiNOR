@@ -4,24 +4,15 @@
 
 NUM_NODE=100
 
-NUM_NODES=$(seq $NUM_NODE)
 
-
-
-HEX_IDS=$(for f in $NUM_NODES; do openssl rand -hex 2 ; done)
-HEX_IDS=$(echo $HEX_IDS | sort -u);
-
-LOOPNUM=$(echo  $HEX_IDS | wc -w)
-while [  $LOOPNUM != $NUM_NODE ]; do
-	HEX_IDS=$(for f in $NUM_NODES; do openssl rand -hex 2 ; done);
-	HEX_IDS=$(echo "$HEX_IDS" | sort -u);
-done
+HEX_IDS=$(printf '%04x\n' $(shuf -i 0-65535 -n "$NUM_NODE"))
 
 for f in $HEX_IDS; do
 	echo "node $f $(shuf -i 0-1 -n 1 --random-source=/dev/urandom)"
 done
 
-read -ra hexids <<< "$HEX_IDS"
+hexids=($HEX_IDS)
+
 
 for f in $HEX_IDS; do
 	idx1=$(shuf -i 0-$(echo $NUM_NODE - 1 | bc) -n 1 --random-source=/dev/urandom)
@@ -31,4 +22,3 @@ for f in $HEX_IDS; do
 done
 
 
-#echo "$HEX_IDS"
