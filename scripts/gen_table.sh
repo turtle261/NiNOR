@@ -10,7 +10,7 @@ if [ -z "$TMPDIR" ]; then
 	exit
 fi
 
-rm /tmp/program /tmp/result* 
+rm $TMPDIR/program $TMPDIR/result*
 
 # Outer-outer loop - Size of program: 1..PROGRAM_SIZE (NUM_NODES)
 for n in $(seq $MINIMUM_NODE_COUNT $NUM_NODES); do
@@ -21,18 +21,18 @@ for i in $(seq 1 $NUM_PROGRAMS); do
 
 echo "Beginning sample $i for Node Count $n"
 
-bash scripts/gen_random_graph.sh $n > /tmp/program
+bash scripts/gen_random_graph.sh $n > "$TMPDIR/program"
 
  
 # Inner loop -- how deep into the states to sample
 for f in $(seq 1 $STATE_DEPTH); do
 	# Store full state
-	./dcg /tmp/program $f  | grep node > /tmp/result$f
+	./dcg "$TMPDIR/program" $f  | grep node > "$TMPDIR/result$f"
 done
 # State 0 is stored in the program file
-zpaq add "$TMPDIR/all.zpaq" /tmp/program /tmp/result* -m2 -force &>/dev/null
+zpaq add "$TMPDIR/all.zpaq" "$TMPDIR/program" "$TMPDIR/result*" -m2 -force &>/dev/null
 
-rm /tmp/program /tmp/result*
+rm $TMPDIR/program $TMPDIR/result*
 
 done
 done
