@@ -5,7 +5,7 @@
 NUM_NODE=${1:-50}
 
 
-HEX_IDS=$(printf '%04x\n' $(shuf -i 0-65535 -n "$NUM_NODE"))
+HEX_IDS=$(printf '%04x\n' $(shuf -i 1-65535 -n "$NUM_NODE"))
 
 for f in $HEX_IDS; do
 	echo "node $f $(shuf -i 0-1 -n 1 --random-source=/dev/urandom)"
