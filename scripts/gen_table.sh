@@ -30,7 +30,7 @@ for f in $(seq 1 $STATE_DEPTH); do
 	./dcg "$TMPDIR/program" $f  | grep node > "$TMPDIR/result$f"
 done
 # State 0 is stored in the program file
-zpaq add "$TMPDIR/all.zpaq" "$TMPDIR/program" "$TMPDIR/result*" -m2 -force &>/dev/null
+zpaq add "$TMPDIR/all.zpaq" "$TMPDIR/program" $TMPDIR/result* -m2 -force &>/dev/null
 
 rm $TMPDIR/program $TMPDIR/result*
 
